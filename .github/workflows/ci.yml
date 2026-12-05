@@ -43,10 +43,14 @@ jobs:
           nix=true
           changed=""
 
+          # Dependency manifests are matched because the Nix build pins their
+          # contents in fixed-output hashes (vendorHash, bun deps outputHash):
+          # a dependency PR must run the Nix job so a stale hash is caught
+          # before it reaches the dev -> main promotion.
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             if git fetch --depth=1 origin "$BASE_SHA"; then
               changed="$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA")"
-              if grep -Eq '^(nix/|flake\.nix$|flake\.lock$|scripts/|\.github/workflows/ci\.yml$)' <<<"$changed"; then
+              if grep -Eq '^(nix/|flake\.nix$|flake\.lock$|scripts/|\.github/workflows/ci\.yml$|go\.mod$|go\.sum$|frontend/bun\.lock$)' <<<"$changed"; then
                 nix=true
               else
                 nix=false
@@ -63,7 +67,7 @@ jobs:
             echo "Nix job will run: $nix (event: $EVENT_NAME)"
             if [[ "$nix" == "true" && -n "$changed" ]]; then
               echo "Matched files:"
-              grep -E '^(nix/|flake\.nix$|flake\.lock$|scripts/|\.github/workflows/ci\.yml$)' <<<"$changed" || true
+              grep -E '^(nix/|flake\.nix$|flake\.lock$|scripts/|\.github/workflows/ci\.yml$|go\.mod$|go\.sum$|frontend/bun\.lock$)' <<<"$changed" || true
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 

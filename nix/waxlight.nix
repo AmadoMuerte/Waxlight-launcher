@@ -100,7 +100,7 @@ let
     '';
 
     dontFixup = true;
-    outputHash = "sha256-HXs6EwIErDdrXc7aqr7XNXEshhkWi/o8MpkS3AK4seA=";
+    outputHash = "sha256-5B12Cj1XybjhwqjwQDK9DFjYI/dIM2GEErSwczyadDY=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
