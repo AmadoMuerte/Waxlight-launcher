@@ -15,7 +15,6 @@ import {
 } from "../../entities/mod/queries";
 import { InstancePickerDialog } from "../../features/mods/InstancePickerDialog";
 import {
-  formatBytes,
   formatDownloads,
   formatGameVersions,
   parseModDBModURL,
@@ -307,10 +306,7 @@ export function ModDetailsPage() {
                             </p>
                           )}
                         </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs text-text-muted">
-                            {formatBytes(release.fileSize)}
-                          </span>
+                        <div className="flex items-center">
                           <Button variant="secondary" onClick={() => setInstallVersion(release.id)}>
                             {t("download")}
                           </Button>
