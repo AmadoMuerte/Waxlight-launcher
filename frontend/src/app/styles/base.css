@@ -848,6 +848,21 @@
     height: var(--size-button-lg);
   }
 
+  .iconButton.sm svg {
+    width: calc(16px * var(--ui-scale));
+    height: calc(16px * var(--ui-scale));
+  }
+
+  .iconButton.md svg {
+    width: calc(20px * var(--ui-scale));
+    height: calc(20px * var(--ui-scale));
+  }
+
+  .iconButton.lg svg {
+    width: calc(24px * var(--ui-scale));
+    height: calc(24px * var(--ui-scale));
+  }
+
   .iconButton.ghost {
     border-color: transparent;
     background: transparent;

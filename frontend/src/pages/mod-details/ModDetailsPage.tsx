@@ -15,7 +15,6 @@ import {
 } from "../../entities/mod/queries";
 import { InstancePickerDialog } from "../../features/mods/InstancePickerDialog";
 import {
-  formatBytes,
   formatDownloads,
   formatGameVersions,
   parseModDBModURL,
@@ -277,7 +276,7 @@ export function ModDetailsPage() {
                 {mod.versions.length === 0 ? (
                   <p className="text-sm text-text-muted">{t("no_downloadable_releases")}</p>
                 ) : (
-                  <ul className="max-h-[60vh] divide-y divide-border-subtle overflow-y-auto pr-2">
+                  <ul className="max-h-96 divide-y divide-border-subtle overflow-y-auto pr-2">
                     {mod.versions.map((release) => (
                       <li
                         key={release.id}
@@ -307,10 +306,7 @@ export function ModDetailsPage() {
                             </p>
                           )}
                         </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs text-text-muted">
-                            {formatBytes(release.fileSize)}
-                          </span>
+                        <div className="flex items-center">
                           <Button variant="secondary" onClick={() => setInstallVersion(release.id)}>
                             {t("download")}
                           </Button>
@@ -347,7 +343,7 @@ export function ModDetailsPage() {
             )}
           </div>
 
-          <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-5">
+          <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-16">
             <Card>
               <CardHeader>
                 <CardTitle>{t("information")}</CardTitle>

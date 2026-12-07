@@ -84,11 +84,7 @@ export const ServerCard = memo(function ServerCard({
                 stopPropagationAndRun(event, () => onToggleFavorite(server, favorite))
               }
             >
-              <Heart
-                className={favorite ? "fill-current text-accent" : ""}
-                size={15}
-                aria-hidden="true"
-              />
+              <Heart className={favorite ? "fill-current text-accent" : ""} aria-hidden="true" />
             </IconButton>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
