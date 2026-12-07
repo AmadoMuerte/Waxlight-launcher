@@ -347,7 +347,7 @@ export function ModDetailsPage() {
             )}
           </div>
 
-          <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-5">
+          <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-16">
             <Card>
               <CardHeader>
                 <CardTitle>{t("information")}</CardTitle>
