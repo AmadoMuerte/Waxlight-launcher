@@ -276,7 +276,7 @@ export function ModDetailsPage() {
                 {mod.versions.length === 0 ? (
                   <p className="text-sm text-text-muted">{t("no_downloadable_releases")}</p>
                 ) : (
-                  <ul className="max-h-[60vh] divide-y divide-border-subtle overflow-y-auto pr-2">
+                  <ul className="max-h-96 divide-y divide-border-subtle overflow-y-auto pr-2">
                     {mod.versions.map((release) => (
                       <li
                         key={release.id}
