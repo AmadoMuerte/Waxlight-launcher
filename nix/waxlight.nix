@@ -100,7 +100,7 @@ let
     '';
 
     dontFixup = true;
-    outputHash = "sha256-5B12Cj1XybjhwqjwQDK9DFjYI/dIM2GEErSwczyadDY=";
+    outputHash = "sha256-fClvlrgwk6j6KKJgsZ1FQxYTeY2uFIYcGfhtMxlIXGI=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
@@ -177,7 +177,7 @@ in
   ];
 
   # Go modules are fetched and vendored from the prefetched store directory.
-  vendorHash = "sha256-QeDuzMWM1AI51X14fs1hwZiJLL9s3YeYsUacQ1H8A5A=";
+  vendorHash = "sha256-kP7r7PgVqYET/3zpjxcKzbsN5uhFco+hQU0AO1rqb8g=";
 
   buildPhase = ''
     runHook preBuild

@@ -19,10 +19,10 @@
 
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
-      # ── Go 1.27.4 ───────────────────────────────────────
+      # ── Go 1.27.5 ───────────────────────────────────────
       goToolchain = pkgs: pkgs.stdenvNoCC.mkDerivation {
         pname = "go";
-        version = "1.27.4";
+        version = "1.27.5";
 
         # buildGoModule reads GOOS/GOARCH/CGO_ENABLED and meta from the Go
         # derivation; nixpkgs' go exposes them and this hand-rolled toolchain must
@@ -33,8 +33,8 @@
         CGO_ENABLED = "1";
 
         src = pkgs.fetchurl {
-          url = "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz";
-          hash = "sha256-ciZzbCM5cZzaKPvzpU1xqmO87+N26YzvAANCaNqySEA=";
+          url = "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz";
+          hash = "sha256-F0so6u2rBO+YvxTuctJBItFPZvzeYYx2Aoth2fiP/5E=";
         };
 
         sourceRoot = ".";
