@@ -113,7 +113,9 @@ let
   # The game is a third-party binary (not built with Nix) and needs the system
   # C++ runtime, the bundled glfw's X11/OpenGL stack, and the native libraries
   # it P/Invokes at startup (Cairo and friends), so the launcher's wrapper
-  # exposes them through LD_LIBRARY_PATH.
+  # exposes them through LD_LIBRARY_PATH. Its bundled OpenAL Soft also dlopens
+  # an audio backend at runtime (PipeWire, PulseAudio, or ALSA), so those
+  # libraries must be on the same path or the game starts without sound.
   gameLibs = with pkgs; [
     gcc.cc.lib
     libGL
@@ -138,6 +140,9 @@ let
     brotli
     bzip2
     zlib
+    pipewire
+    libpulseaudio
+    alsa-lib
   ];
 
   # The NixOS stub loader at /lib64/ld-linux-x86-64.so.2 refuses to run generic
